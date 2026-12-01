@@ -1,0 +1,26 @@
+# PostgreSQL plus a browser-based database viewer, for working on the data directly.
+#   docker compose up -d       start both
+#   docker compose down        stop (data is kept in the named volume)
+#   docker compose down -v     stop and delete the data
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: clearbank
+      POSTGRES_PASSWORD: clearbank_dev_password
+      POSTGRES_DB: clearbank
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clearbank"]
+      interval: 5s
+      retries: 10
+
+  adminer:
+    image: adminer:4
+    ports: ["8080:8080"]
+    depends_on:
+      db: {condition: service_healthy}
+
+volumes:
+  pgdata:

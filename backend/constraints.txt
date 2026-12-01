@@ -1,0 +1,9 @@
+# The versions the credit model was trained and tested with. A pickled scikit-learn model must be loaded by the
+# same version that saved it, so the server installs exactly these. Retrain (python -m app.ml.train) before
+# changing them.
+scikit-learn==1.9.1
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+shap==0.54.1
+joblib==1.6.0

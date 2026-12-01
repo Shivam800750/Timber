@@ -1,0 +1,37 @@
+# Render blueprint: New > Blueprint, pick this repository, fill in the values marked sync: false.
+services:
+  - type: web
+    name: timber
+    runtime: docker
+    plan: free
+    region: singapore          # closest Render region to India
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true    # Render makes a long random one; you never see or paste it
+      - key: DATABASE_URL      # Neon connection string
+        sync: false
+      - key: FRONTEND_URL      # https://<your-service>.onrender.com
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: FILE_STORAGE      # the free tier wipes local files on every restart, so PDFs live in the database
+        value: db
+      - key: NOTIFY_CUSTOMERS
+        value: "true"
+      - key: EMAIL_OUTBOX      # no local outbox on a wiped disk: without Brevo, the site says email is off
+        value: "false"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI # https://<your-service>.onrender.com/api/auth/google/callback
+        sync: false
+      - key: ALERT_EMAILS
+        sync: false
+      - key: BREVO_API_KEY     # free tier blocks SMTP ports, so email goes over HTTPS
+        sync: false
+      - key: SMTP_FROM         # a sender address verified in Brevo
+        sync: false
+      - key: ANTHROPIC_API_KEY # optional
+        sync: false

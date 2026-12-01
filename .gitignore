@@ -1,0 +1,13 @@
+# Secrets and local data: never commit these
+**/.env
+**/*.db
+**/*.db-journal
+backend/outbox/
+backend/uploads/
+# Installed packages and build output: rebuilt from requirements.txt and package-lock.json
+**/.venv/
+**/venv/
+frontend/node_modules/
+frontend/dist/
+**/__pycache__/
+.pytest_cache/

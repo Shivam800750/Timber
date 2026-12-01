@@ -1,0 +1,98 @@
+{
+  "model_version": "credit-risk-1.0",
+  "data_version": "synthetic-1.0",
+  "cutoff": 0.45,
+  "trained_at": "2026-11-30T10:57:48+00:00",
+  "rows": 12000,
+  "features": [
+    "monthly_income",
+    "existing_emi",
+    "requested_emi",
+    "card_limit",
+    "card_balance",
+    "credit_history_months",
+    "num_late_payments_24m",
+    "num_enquiries_6m",
+    "tenure_months"
+  ],
+  "protected_attributes_excluded": [
+    "gender",
+    "region"
+  ],
+  "candidates": {
+    "logistic_l2": {
+      "cv_auc_mean": 0.7541,
+      "cv_auc_std": 0.0052,
+      "train_auc": 0.7547,
+      "test_auc": 0.7543,
+      "overfit_gap": 0.0004
+    },
+    "gradient_boosting": {
+      "cv_auc_mean": 0.7513,
+      "cv_auc_std": 0.0047,
+      "train_auc": 0.8149,
+      "test_auc": 0.7487,
+      "overfit_gap": 0.0662
+    }
+  },
+  "selected_model": "logistic_l2",
+  "test": {
+    "auc": 0.7545,
+    "brier": 0.1878,
+    "decline_rate": 0.3503,
+    "n": 3000
+  },
+  "fairness": {
+    "gender": {
+      "groups": {
+        "female": {
+          "n": 1274,
+          "approval_rate": 0.6491,
+          "actual_default_rate": 0.3611,
+          "false_decline_rate": 0.2224,
+          "false_approve_rate": 0.4217
+        },
+        "male": {
+          "n": 1726,
+          "approval_rate": 0.6501,
+          "actual_default_rate": 0.3743,
+          "false_decline_rate": 0.2028,
+          "false_approve_rate": 0.404
+        }
+      },
+      "disparate_impact_ratio": 0.9985,
+      "approval_rate_gap": 0.001
+    },
+    "region": {
+      "groups": {
+        "rural": {
+          "n": 605,
+          "approval_rate": 0.6231,
+          "actual_default_rate": 0.4,
+          "false_decline_rate": 0.2149,
+          "false_approve_rate": 0.3802
+        },
+        "semi_urban": {
+          "n": 888,
+          "approval_rate": 0.6802,
+          "actual_default_rate": 0.3694,
+          "false_decline_rate": 0.1929,
+          "false_approve_rate": 0.4634
+        },
+        "urban": {
+          "n": 1507,
+          "approval_rate": 0.6423,
+          "actual_default_rate": 0.3557,
+          "false_decline_rate": 0.2204,
+          "false_approve_rate": 0.3937
+        }
+      },
+      "disparate_impact_ratio": 0.9161,
+      "approval_rate_gap": 0.0571
+    }
+  },
+  "counterfactual": {
+    "pairs_tested": 6000,
+    "decision_flips": 0
+  }
+}
